@@ -1,0 +1,7 @@
+# 작업용 캡처 이미지 (배포 대상 아님)
+screenshots/
+
+# OS, 에디터 부산물
+.DS_Store
+Thumbs.db
+*.swp
