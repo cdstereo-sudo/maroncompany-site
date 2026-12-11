@@ -112,6 +112,31 @@
     will-change:transform;
   }
 
+  /* ---------- floating quick buttons ---------- */
+  .quick-btns{
+    position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:55;
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .q-btn{
+    display:flex;align-items:center;justify-content:center;
+    width:44px;height:44px;border-radius:50%;
+    box-shadow:0 4px 14px rgba(0,0,0,.18);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .q-btn:hover{transform:scale(1.08);}
+  .q-btn svg{width:22px;height:22px;display:block;}
+  .q-kakao{background:#FEE500;}
+  .q-kakao svg{fill:#3C1E1E;}
+  .q-blog{background:#03C75A;color:#fff;font-size:21px;font-weight:800;line-height:1;}
+  .q-mail{background:var(--raise);color:var(--ink);border:1px solid var(--line);}
+  @media (max-width:700px){
+    .quick-btns{top:auto;bottom:calc(14px + env(safe-area-inset-bottom));right:12px;transform:none;gap:8px;}
+    .q-btn{width:40px;height:40px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .q-btn{transition:none;}
+  }
+
   .skip{
     position:absolute;left:-9999px;top:0;z-index:100;
     background:var(--ink);color:var(--paper);padding:10px 16px;
@@ -1409,6 +1434,18 @@
   </section>
 
 </main>
+
+<nav class="quick-btns" aria-label="빠른 문의">
+  <a class="q-btn q-kakao" href="https://pf.kakao.com/_gMmxmX/chat" target="_blank" rel="noopener" aria-label="카카오톡 채널 문의" title="카카오톡 채널 문의">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.9 2 11.8c0 2.9 1.6 5.4 4 7l-1 3.2 3.7-2c.8.2 1.5.2 2.3.2 5.5 0 10-3.9 10-8.4S17.5 3 12 3z"/></svg>
+  </a>
+  <a class="q-btn q-blog" href="https://blog.naver.com/shawn_0204" target="_blank" rel="noopener" aria-label="마슈마론 블로그" title="마슈마론 블로그">
+    <span aria-hidden="true">N</span>
+  </a>
+  <a class="q-btn q-mail" href="mailto:cdstereo@naver.com" aria-label="이메일 문의" title="이메일 문의">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+  </a>
+</nav>
 
 <script>
 (function () {
