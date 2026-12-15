@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maroncompany.co.kr/sitemap.xml
