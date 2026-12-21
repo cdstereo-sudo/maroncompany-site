@@ -30,7 +30,21 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.card{border:1px solid var(--line);padding:26px}.card h3{margin:6px 0 10px}.card p{color:var(--muted);font-size:14px;margin:0}
 .k{font-family:var(--display);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-ink);font-weight:600}
 @media(max-width:700px){.cards{grid-template-columns:1fr}nav{gap:14px}}
-</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "마론컴퍼니", "url": "https://maroncompany.co.kr/", "inLanguage": "ko-KR", "publisher": {"@type": "Organization", "name": "마론컴퍼니", "url": "https://maroncompany.co.kr/"}}</script></head><body>
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "마론컴퍼니", "url": "https://maroncompany.co.kr/", "inLanguage": "ko-KR", "publisher": {"@type": "Organization", "name": "마론컴퍼니", "url": "https://maroncompany.co.kr/"}}</script><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JQ7R4E6CQP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JQ7R4E6CQP');
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a');
+    if(!a) return;
+    if(a.href.indexOf('pf.kakao.com') > -1) gtag('event','kakao_click',{page_path:location.pathname});
+    if(a.href.indexOf('mailto:') === 0) gtag('event','email_click',{page_path:location.pathname});
+  });
+</script>
+</head><body>
 <header><div class="hdr"><a class="brand" href="/"><b>|</b> MARON COMPANY</a>
 <nav><a href="/#service">SERVICES</a><a href="/portfolio/">PORTFOLIO</a><a href="/#brands">BRANDS</a><a href="/#contact">CONTACT</a></nav></div></header>
 <main><div class="wrap">

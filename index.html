@@ -814,6 +814,20 @@
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "마론컴퍼니", "url": "https://maroncompany.co.kr/", "inLanguage": "ko-KR", "publisher": {"@type": "Organization", "name": "마론컴퍼니", "url": "https://maroncompany.co.kr/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "마론컴퍼니", "url": "https://maroncompany.co.kr/", "email": "cdstereo@naver.com", "founder": {"@type": "Person", "name": "정수현"}, "sameAs": ["https://blog.naver.com/shawn_0204", "https://pf.kakao.com/_gMmxmX"]}, {"@type": "Service", "name": "기업 공식 블로그 운영", "provider": {"@type": "Organization", "name": "마론컴퍼니"}, "areaServed": "KR", "serviceType": "자동차 기업 블로그 운영 대행"}, {"@type": "Service", "name": "자동차 전문 콘텐츠 제작", "provider": {"@type": "Organization", "name": "마론컴퍼니"}, "areaServed": "KR", "serviceType": "자동차 콘텐츠 제작"}, {"@type": "Service", "name": "광고대행사 콘텐츠 파트너십", "provider": {"@type": "Organization", "name": "마론컴퍼니"}, "areaServed": "KR", "serviceType": "자동차 광고대행사 콘텐츠 외주"}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JQ7R4E6CQP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JQ7R4E6CQP');
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a');
+    if(!a) return;
+    if(a.href.indexOf('pf.kakao.com') > -1) gtag('event','kakao_click',{page_path:location.pathname});
+    if(a.href.indexOf('mailto:') === 0) gtag('event','email_click',{page_path:location.pathname});
+  });
+</script>
 </head>
 <body>
 <div class="scrollbar" aria-hidden="true"><i id="scrollbarFill"></i></div>
