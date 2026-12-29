@@ -770,6 +770,30 @@
     .c-k{width:120px;font-size:11px;}
     .c-row{padding:20px 0;}
   }
+
+  /* ---------- project inquiry form ---------- */
+  .inquiry-form{margin-top:clamp(36px,7vw,56px);max-width:760px;}
+  .inq-grid{display:grid;grid-template-columns:1fr;gap:22px;}
+  @media (min-width:700px){.inq-grid{grid-template-columns:1fr 1fr;}.inq-wide{grid-column:1/-1;}}
+  .inq-field label,.inq-legend{display:block;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--dink);margin-bottom:10px;}
+  .inq-field input[type="text"],.inq-field textarea{width:100%;box-sizing:border-box;background:transparent;border:1px solid var(--dline);border-radius:14px;padding:15px 18px;font:inherit;font-size:15px;color:var(--dink);outline:none;transition:border-color .2s ease;}
+  .inq-field textarea{min-height:132px;resize:vertical;line-height:1.65;}
+  .inq-field input::placeholder,.inq-field textarea::placeholder{color:var(--dmuted);}
+  .inq-field input:focus,.inq-field textarea:focus{border-color:var(--accent-bright);}
+  .inq-opts{display:flex;flex-wrap:wrap;gap:9px;}
+  .inq-opt{position:relative;}
+  .inq-opt input{position:absolute;opacity:0;inset:0;cursor:pointer;}
+  .inq-opt span{display:inline-flex;align-items:center;padding:10px 16px;border:1px solid var(--dline);border-radius:999px;font-size:13.5px;font-weight:500;color:var(--dmuted);transition:all .2s ease;}
+  .inq-opt input:checked + span{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .inq-opt input:focus-visible + span{outline:2px solid var(--accent-bright);outline-offset:2px;}
+  .inq-consent{display:flex;gap:10px;align-items:flex-start;margin-top:24px;font-size:12.5px;line-height:1.65;color:var(--dmuted);cursor:pointer;}
+  .inq-consent input{margin-top:3px;accent-color:var(--accent);flex:none;}
+  .inq-submit{margin-top:26px;width:100%;padding:17px 24px;border:0;border-radius:999px;background:var(--dink);color:var(--dark);font:inherit;font-size:15.5px;font-weight:700;cursor:pointer;transition:opacity .2s ease;}
+  .inq-submit:hover{opacity:.86;}
+  .inq-submit:disabled{opacity:.5;cursor:wait;}
+  .inq-status{margin-top:14px;font-size:13.5px;line-height:1.65;color:var(--dmuted);min-height:1.65em;}
+  .inq-status.is-ok{color:var(--accent-bright);}
+  .inq-honey{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;}
   .site-footer{
     margin-top:clamp(40px,8vw,72px);
     padding-top:18px;
@@ -1400,12 +1424,57 @@
     <div class="wrap">
       <div class="sec-head">
         <span class="sec-idx">05</span>
-        <span class="sec-en">Contact</span>
-        <span class="sec-ko">연락처</span>
+        <span class="sec-en">Project Inquiry</span>
+        <span class="sec-ko">프로젝트 문의</span>
       </div>
 
-      <h2 class="contact-title">함께할 프로젝트를<br />기다립니다.</h2>
-      <p class="contact-p">기업 공식 블로그 운영, 자동차 콘텐츠 제작, 광고대행사 및 PR 대행사 협업, 딜러 블로그 운영, 자체 미디어 협업 문의를 받습니다. 가격은 비공개이며, 작업 범위와 일정에 따라 개별 견적을 드립니다.</p>
+      <h2 class="contact-title">자동차를 이해하는<br />콘텐츠 파트너</h2>
+      <p class="contact-p">브랜드의 특성과 마케팅 목표에 맞는 콘텐츠 운영 방안을 제안드립니다. 아래 양식을 남겨주시면 확인 후 회신드립니다. 가격은 비공개이며, 작업 범위와 일정에 따라 개별 견적을 드립니다.</p>
+
+
+      <form class="inquiry-form" id="inquiryForm" action="https://formsubmit.co/cdstereo@naver.com" method="POST">
+        <input type="hidden" name="_subject" value="[마론컴퍼니] 홈페이지 프로젝트 문의" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input class="inq-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div class="inq-grid">
+          <div class="inq-field">
+            <label for="inqCompany">기업명 및 담당자명 *</label>
+            <input id="inqCompany" type="text" name="기업명 및 담당자명" placeholder="기업명 / 담당자명" required />
+          </div>
+          <div class="inq-field">
+            <label for="inqContact">연락처 또는 이메일 *</label>
+            <input id="inqContact" type="text" name="연락처 또는 이메일" placeholder="회신 가능한 연락처" required />
+          </div>
+          <fieldset class="inq-field inq-wide" style="border:0;padding:0;margin:0;">
+            <legend class="inq-legend">희망 서비스 *</legend>
+            <div class="inq-opts">
+              <label class="inq-opt"><input type="radio" name="희망 서비스" value="브랜드 공식 블로그 운영" required /><span>브랜드 공식 블로그 운영</span></label>
+              <label class="inq-opt"><input type="radio" name="희망 서비스" value="자동차 영업사원 블로그 운영" /><span>자동차 영업사원 블로그 운영</span></label>
+              <label class="inq-opt"><input type="radio" name="희망 서비스" value="브랜드 콘텐츠 제작" /><span>브랜드 콘텐츠 제작</span></label>
+              <label class="inq-opt"><input type="radio" name="희망 서비스" value="자체 미디어 광고 및 협업" /><span>자체 미디어 광고 및 협업</span></label>
+              <label class="inq-opt"><input type="radio" name="희망 서비스" value="기타 마케팅 문의" /><span>기타 마케팅 문의</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="inq-field inq-wide" style="border:0;padding:0;margin:0;">
+            <legend class="inq-legend">월 예상 예산 (선택)</legend>
+            <div class="inq-opts">
+              <label class="inq-opt"><input type="radio" name="월 예상 예산" value="50만 원 미만" /><span>50만 원 미만</span></label>
+              <label class="inq-opt"><input type="radio" name="월 예상 예산" value="50~100만 원" /><span>50~100만 원</span></label>
+              <label class="inq-opt"><input type="radio" name="월 예상 예산" value="100~200만 원" /><span>100~200만 원</span></label>
+              <label class="inq-opt"><input type="radio" name="월 예상 예산" value="200만 원 이상" /><span>200만 원 이상</span></label>
+              <label class="inq-opt"><input type="radio" name="월 예상 예산" value="상담 후 결정" /><span>상담 후 결정</span></label>
+            </div>
+          </fieldset>
+          <div class="inq-field inq-wide">
+            <label for="inqMessage">프로젝트 내용 *</label>
+            <textarea id="inqMessage" name="프로젝트 내용" placeholder="현재 운영 중인 채널과 희망하시는 업무를 알려주세요." required></textarea>
+          </div>
+        </div>
+        <label class="inq-consent"><input type="checkbox" required /><span>문의 회신을 위해 입력하신 기업명, 담당자명, 연락처와 문의 내용을 수집하고 이용하는 데 동의합니다. 수집한 정보는 문의 응대 목적으로만 사용합니다.</span></label>
+        <button class="inq-submit" type="submit">프로젝트 문의하기</button>
+        <p class="inq-status" id="inquiryStatus" role="status" aria-live="polite"></p>
+      </form>
 
       <div class="contact-list">
         <a class="c-row" href="mailto:cdstereo@naver.com">
@@ -1558,5 +1627,41 @@
   });
 })();
 </script>
+<script>(function(){
+  /* project inquiry form */
+  var inquiryForm = document.getElementById('inquiryForm');
+  if (inquiryForm) {
+    inquiryForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = inquiryForm.querySelector('.inq-submit');
+      var status = document.getElementById('inquiryStatus');
+      var data = {};
+      new FormData(inquiryForm).forEach(function (v, k) { data[k] = v; });
+      btn.disabled = true;
+      btn.textContent = '전송 중입니다';
+      status.className = 'inq-status';
+      status.textContent = '';
+      fetch('https://formsubmit.co/ajax/cdstereo@naver.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      }).then(function (r) { return r.json(); }).then(function (res) {
+        if (res && (res.success === 'true' || res.success === true)) {
+          inquiryForm.reset();
+          status.className = 'inq-status is-ok';
+          status.textContent = '문의가 접수됐습니다. 확인 후 회신드리겠습니다.';
+          if (window.gtag) gtag('event', 'inquiry_submit', { page_path: location.pathname });
+        } else {
+          status.textContent = '전송에 실패했습니다. 이메일(cdstereo@naver.com)이나 카카오톡 채널로 문의해주세요.';
+        }
+      }).catch(function () {
+        status.textContent = '전송에 실패했습니다. 이메일(cdstereo@naver.com)이나 카카오톡 채널로 문의해주세요.';
+      }).finally(function () {
+        btn.disabled = false;
+        btn.textContent = '프로젝트 문의하기';
+      });
+    });
+  }
+})();</script>
 </body>
 </html>
